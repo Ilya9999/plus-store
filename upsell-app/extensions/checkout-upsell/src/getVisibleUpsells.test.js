@@ -27,6 +27,10 @@ test('two products in cart', () => {
   assert.deepEqual(ids(getVisibleUpsells(collection, [line(2), line(1)])), ['3', '4']);
 });
 
+test('only one product left shows just that one', () => {
+  assert.deepEqual(ids(getVisibleUpsells(collection, [line(1), line(2), line(4)])), ['3']);
+});
+
 test('all products in cart returns an empty list', () => {
   assert.deepEqual(getVisibleUpsells(collection, [line(1), line(2), line(3), line(4)]), []);
 });
