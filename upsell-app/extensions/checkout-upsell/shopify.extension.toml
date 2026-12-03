@@ -38,9 +38,18 @@ api_access = true
 # your extension. Learn more:
 # https://shopify.dev/docs/api/checkout-ui-extensions/latest#configuration
 
-# [extensions.settings]
-# [[extensions.settings.fields]]
-# key = "banner_title"
-# type = "single_line_text_field"
-# name = "Banner title"
-# description = "Enter a title for the banner"
+[extensions.settings]
+[[extensions.settings.fields]]
+key = "collection_handle"
+type = "single_line_text_field"
+name = "Collection handle"
+description = "Handle of the collection to recommend products from, e.g. upsell"
+[[extensions.settings.fields.validations]]
+name = "regex"
+value = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[extensions.settings.fields]]
+key = "heading"
+type = "single_line_text_field"
+name = "Heading"
+description = "Optional. Defaults to \"You might also like\""
