@@ -276,10 +276,53 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "highlight_window": {
+      "type": "highlight-window",
+      "blocks": {
+        "product_image": {
+          "type": "_highlight-product-image",
+          "settings": {
+            "width": 260
+          }
+        },
+        "heading": {
+          "type": "_highlight-heading",
+          "settings": {
+            "heading": "Discover The Capri",
+            "heading_tag": "h2"
+          }
+        },
+        "text": {
+          "type": "_highlight-text",
+          "settings": {}
+        },
+        "button": {
+          "type": "_highlight-button",
+          "settings": {
+            "label": "Add to cart",
+            "action": "add_to_cart",
+            "url": "shopify://collections/all",
+            "product": "the-collection-snowboard-liquid"
+          }
+        }
+      },
+      "block_order": [
+        "product_image",
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "card_position": "left",
+        "mobile_order": "image-first",
+        "content_alignment": "center"
+      }
     }
   },
   "order": [
     "hero_jVaWmY",
+    "highlight_window",
     "product_list_fa6P9H"
   ]
 }
