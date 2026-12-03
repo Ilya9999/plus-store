@@ -13,6 +13,7 @@
     <script src="{{ 'section-highlight-window.js' | asset_url }}" type="module"></script>
     <highlight-atc
       class="highlight__cta-wrapper"
+      data-cart-url="{{ routes.cart_url }}"
       data-added-message="{{ block.settings.added_message | escape }}"
       data-error-message="{{ block.settings.error_message | escape }}"
       {{ block.shopify_attributes }}
