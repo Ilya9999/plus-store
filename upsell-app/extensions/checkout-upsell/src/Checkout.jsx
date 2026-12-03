@@ -85,16 +85,23 @@ function Extension() {
   async function handleAdd(product) {
     setAddingId(product.variant.id);
     setAddError(false);
-    const result = await shopify.applyCartLinesChange({
-      type: 'addCartLine',
-      merchandiseId: product.variant.id,
-      quantity: 1,
-    });
-    setAddingId(null);
-    if (result.type === 'error') {
-      console.error('[checkout-upsell] Failed to add line.', result.message);
-      setRejectedIds((prev) => new Set(prev).add(product.id));
+    try {
+      const result = await shopify.applyCartLinesChange({
+        type: 'addCartLine',
+        merchandiseId: product.variant.id,
+        quantity: 1,
+      });
+      if (result.type === 'error') {
+        console.error('[checkout-upsell] Failed to add line.', result.message);
+        setRejectedIds((prev) => new Set(prev).add(product.id));
+        setAddError(true);
+      }
+    } catch (error) {
+      // Unexpected failure (e.g. network): keep the product, just show the error.
+      console.error('[checkout-upsell] Failed to add line.', error);
       setAddError(true);
+    } finally {
+      setAddingId(null);
     }
   }
 
@@ -134,7 +141,9 @@ function UpsellRow({product, adding, disabled, onAdd}) {
       />
       <s-stack gap="none">
         <s-text type="strong">{title}</s-text>
-        <s-text color="subdued">{i18n.formatCurrency(Number(variant.price.amount))}</s-text>
+        <s-text color="subdued">{i18n.formatCurrency(Number(variant.price.amount), {
+            currency: variant.price.currencyCode,
+          })}</s-text>
       </s-stack>
       <s-button
         variant="secondary"
