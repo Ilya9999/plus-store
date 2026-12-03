@@ -1,8 +1,12 @@
 {
   "name": "checkout-upsell",
   "private": true,
+  "type": "module",
   "version": "1.0.0",
   "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test src/*.test.js"
+  },
   "dependencies": {
     "preact": "^10.10.x",
     "@preact/signals": "^2.3.x",
