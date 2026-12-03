@@ -10,7 +10,9 @@
   endif
 -%}
 
-{{ heading_font | preload_tag: as: 'font', type: 'font/woff2' }}
+{%- if section.index <= 2 -%}
+  {{ heading_font | preload_tag: as: 'font', type: 'font/woff2' }}
+{%- endif -%}
 {{ 'section-highlight-window.css' | asset_url | stylesheet_tag }}
 
 <style>
@@ -60,15 +62,16 @@
     {%- endif -%}
   </div>
 
-  <div class="highlight__card">
-    {% content_for 'blocks' %}
-  </div>
+  {%- if section.blocks.size > 0 -%}
+    <div class="highlight__card">
+      {% content_for 'blocks' %}
+    </div>
+  {%- endif -%}
 </section>
 
 {% schema %}
 {
   "name": "Highlight window",
-  "class": "section-highlight-window",
   "blocks": [
     { "type": "_highlight-product-image" },
     { "type": "_highlight-heading" },
@@ -136,7 +139,7 @@
       "type": "color",
       "id": "text_color",
       "label": "Text",
-      "default": "#666666"
+      "default": "#5E5E5E"
     },
     {
       "type": "color",
