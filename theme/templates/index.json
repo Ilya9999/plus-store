@@ -283,7 +283,8 @@
         "product_image": {
           "type": "_highlight-product-image",
           "settings": {
-            "width": 260
+            "width": 350,
+            "image": "shopify://shop_images/Shoe.png"
           }
         },
         "heading": {
@@ -316,7 +317,8 @@
       "settings": {
         "card_position": "left",
         "mobile_order": "image-first",
-        "content_alignment": "center"
+        "content_alignment": "center",
+        "image": "shopify://shop_images/NEW_HOMEPAGE_DESKTOP.png"
       }
     }
   },
