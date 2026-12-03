@@ -1,0 +1,161 @@
+{%- liquid
+  assign heading_font = 'kessler-display-regular.woff2' | asset_url
+  assign cta_font = 'gt-america-regular.woff2' | asset_url
+
+  assign image_loading = 'lazy'
+  assign image_priority = 'auto'
+  if section.index <= 2
+    assign image_loading = 'eager'
+    assign image_priority = 'high'
+  endif
+-%}
+
+{{ heading_font | preload_tag: as: 'font', type: 'font/woff2' }}
+{{ 'section-highlight-window.css' | asset_url | stylesheet_tag }}
+
+<style>
+  @font-face {
+    font-family: 'Kessler Display';
+    src: url('{{ heading_font }}') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'GT America';
+    src: url('{{ cta_font }}') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+</style>
+
+{% style %}
+  #HighlightWindow-{{ section.id }} {
+    --highlight-card-bg: {{ section.settings.card_background }};
+    --highlight-heading-color: {{ section.settings.heading_color }};
+    --highlight-text-color: {{ section.settings.text_color }};
+    --highlight-accent-color: {{ section.settings.accent_color }};
+  }
+{% endstyle %}
+
+<section
+  id="HighlightWindow-{{ section.id }}"
+  class="highlight highlight--card-{{ section.settings.card_position }} highlight--mobile-{{ section.settings.mobile_order }} highlight--align-{{ section.settings.content_alignment }}"
+>
+  <div class="highlight__media">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 2880
+        | image_tag:
+          class: 'highlight__image',
+          widths: '375, 750, 1100, 1500, 1920, 2400, 2880',
+          sizes: '100vw',
+          loading: image_loading,
+          fetchpriority: image_priority
+      }}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'highlight__image highlight__image--placeholder' }}
+    {%- endif -%}
+  </div>
+
+  <div class="highlight__card">
+    {% content_for 'blocks' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Highlight window",
+  "class": "section-highlight-window",
+  "blocks": [
+    { "type": "_highlight-product-image" },
+    { "type": "_highlight-heading" },
+    { "type": "_highlight-text" },
+    { "type": "_highlight-button" }
+  ],
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "card_position",
+      "label": "Card position on desktop",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "mobile_order",
+      "label": "Order on mobile",
+      "options": [
+        { "value": "image-first", "label": "Image first" },
+        { "value": "card-first", "label": "Card first" }
+      ],
+      "default": "image-first"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content alignment",
+      "options": [
+        { "value": "start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "end", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#E4E0DD"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Button",
+      "default": "#841719"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Highlight window",
+      "blocks": {
+        "product_image": { "type": "_highlight-product-image" },
+        "heading": { "type": "_highlight-heading" },
+        "text": { "type": "_highlight-text" },
+        "button": { "type": "_highlight-button" }
+      },
+      "block_order": ["product_image", "heading", "text", "button"]
+    }
+  ]
+}
+{% endschema %}

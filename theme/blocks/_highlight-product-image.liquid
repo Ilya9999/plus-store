@@ -1,0 +1,44 @@
+<div
+  class="highlight__product-image"
+  style="--highlight-product-width: {{ block.settings.width }}px;"
+  {{ block.shopify_attributes }}
+>
+  {%- if block.settings.image != blank -%}
+    {{
+      block.settings.image
+      | image_url: width: 900
+      | image_tag:
+        widths: '300, 450, 600, 900',
+        sizes: '(min-width: 750px) 300px, 60vw',
+        loading: 'lazy'
+    }}
+  {%- else -%}
+    {{ 'product-1' | placeholder_svg_tag: 'highlight__placeholder' }}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Product image",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "A cut-out image on a transparent background works best."
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "label": "Width on desktop",
+      "min": 120,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 260
+    }
+  ],
+  "presets": [{ "name": "Product image" }]
+}
+{% endschema %}

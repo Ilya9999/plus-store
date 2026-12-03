@@ -1,0 +1,31 @@
+{%- if block.settings.heading != blank -%}
+  <{{ block.settings.heading_tag }} class="highlight__heading" {{ block.shopify_attributes }}>
+    {{- block.settings.heading -}}
+  </{{ block.settings.heading_tag }}>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Heading",
+  "tag": null,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Discover The Capri"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "HTML tag",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    }
+  ],
+  "presets": [{ "name": "Heading" }]
+}
+{% endschema %}

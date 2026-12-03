@@ -1,0 +1,21 @@
+{%- if block.settings.text != blank -%}
+  <div class="highlight__text" {{ block.shopify_attributes }}>
+    {{- block.settings.text -}}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Text",
+  "tag": null,
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>The quest for the perfect sneaker ends right here, with the Capri. It's your day-to-night go to. Keep them box-fresh or let them get scuffed up—you'll love them either way.</p>"
+    }
+  ],
+  "presets": [{ "name": "Text" }]
+}
+{% endschema %}

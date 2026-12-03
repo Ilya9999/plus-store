@@ -1,0 +1,99 @@
+{%- liquid
+  assign label = block.settings.label
+  assign product = block.settings.product
+-%}
+
+{%- if block.settings.action == 'add_to_cart' -%}
+  {%- if product == blank -%}
+    {%- if request.design_mode -%}
+      <p class="highlight__notice" {{ block.shopify_attributes }}>Select a product for this button.</p>
+    {%- endif -%}
+  {%- else -%}
+    {%- assign variant = product.selected_or_first_available_variant -%}
+    <script src="{{ 'section-highlight-window.js' | asset_url }}" type="module"></script>
+    <highlight-atc
+      class="highlight__cta-wrapper"
+      data-added-message="{{ block.settings.added_message | escape }}"
+      data-error-message="{{ block.settings.error_message | escape }}"
+      {{ block.shopify_attributes }}
+    >
+      {%- form 'product', product, class: 'highlight__form', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        {%- if variant.available -%}
+          <button type="submit" class="highlight__cta">{{ label | escape }}</button>
+        {%- else -%}
+          <button type="button" class="highlight__cta" disabled>{{ block.settings.sold_out_label | escape }}</button>
+        {%- endif -%}
+      {%- endform -%}
+      <p class="highlight__status" role="status" aria-live="polite"></p>
+    </highlight-atc>
+  {%- endif -%}
+{%- elsif label != blank -%}
+  <div class="highlight__cta-wrapper" {{ block.shopify_attributes }}>
+    {%- if block.settings.url != blank -%}
+      <a href="{{ block.settings.url }}" class="highlight__cta">{{ label | escape }}</a>
+    {%- else -%}
+      <span class="highlight__cta highlight__cta--static">{{ label | escape }}</span>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Button",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Shop Men"
+    },
+    {
+      "type": "select",
+      "id": "action",
+      "label": "Action",
+      "options": [
+        { "value": "link", "label": "Open a link" },
+        { "value": "add_to_cart", "label": "Add product to cart" }
+      ],
+      "default": "link"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Link",
+      "visible_if": "{{ block.settings.action == 'link' }}"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Used when the action is \"Add product to cart\". The first available variant is added."
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Sold out label",
+      "default": "Sold out",
+      "visible_if": "{{ block.settings.action == 'add_to_cart' }}"
+    },
+    {
+      "type": "text",
+      "id": "added_message",
+      "label": "Added message",
+      "default": "Added to your cart",
+      "visible_if": "{{ block.settings.action == 'add_to_cart' }}"
+    },
+    {
+      "type": "text",
+      "id": "error_message",
+      "label": "Error message",
+      "default": "Couldn't add to cart. Please try again.",
+      "visible_if": "{{ block.settings.action == 'add_to_cart' }}"
+    }
+  ],
+  "presets": [{ "name": "Button" }]
+}
+{% endschema %}
