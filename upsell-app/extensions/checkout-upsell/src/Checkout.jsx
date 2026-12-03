@@ -34,6 +34,8 @@ function Extension() {
   const [products, setProducts] = useState([]);
   const [addingId, setAddingId] = useState(null);
   const [addError, setAddError] = useState(false);
+  // Products that passed availableForSale but were rejected by checkout (e.g. no sellable inventory).
+  const [rejectedIds, setRejectedIds] = useState(() => new Set());
 
   useEffect(() => {
     if (!handle) {
@@ -76,20 +78,22 @@ function Extension() {
     return <s-banner tone="critical">{i18n.translate('loadError')}</s-banner>;
   }
 
-  const visible = getVisibleUpsells(products, shopify.lines.value);
+  const offerable = products.filter((product) => !rejectedIds.has(product.id));
+  const visible = getVisibleUpsells(offerable, shopify.lines.value);
   if (visible.length === 0) return null;
 
-  async function handleAdd(variantId) {
-    setAddingId(variantId);
+  async function handleAdd(product) {
+    setAddingId(product.variant.id);
     setAddError(false);
     const result = await shopify.applyCartLinesChange({
       type: 'addCartLine',
-      merchandiseId: variantId,
+      merchandiseId: product.variant.id,
       quantity: 1,
     });
     setAddingId(null);
     if (result.type === 'error') {
       console.error('[checkout-upsell] Failed to add line.', result.message);
+      setRejectedIds((prev) => new Set(prev).add(product.id));
       setAddError(true);
     }
   }
@@ -103,7 +107,7 @@ function Extension() {
           product={product}
           adding={addingId === product.variant.id}
           disabled={addingId !== null}
-          onAdd={() => handleAdd(product.variant.id)}
+          onAdd={() => handleAdd(product)}
         />
       ))}
       {addError && (

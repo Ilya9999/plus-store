@@ -3,5 +3,5 @@
   "add": "Add",
   "addAccessibilityLabel": "Add {{title}} to cart",
   "loadError": "We couldn't load recommendations right now.",
-  "addError": "This item couldn't be added. Please try again."
+  "addError": "That item couldn't be added, so we removed it from suggestions."
 }

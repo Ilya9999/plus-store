@@ -3,5 +3,5 @@
   "add": "Ajouter",
   "addAccessibilityLabel": "Ajouter {{title}} au panier",
   "loadError": "Impossible de charger les recommandations pour le moment.",
-  "addError": "Impossible d'ajouter cet article. Veuillez réessayer."
+  "addError": "Cet article n'a pas pu être ajouté, nous l'avons retiré des suggestions."
 }
