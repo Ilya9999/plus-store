@@ -1,0 +1,35 @@
+name: Deploy theme
+
+on:
+  push:
+    branches: [main]
+    paths: ['theme/**']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-theme
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Push theme to Shopify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @shopify/cli@5
+      - name: Push
+        env:
+          SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_CLI_THEME_TOKEN }}
+          SHOPIFY_FLAG_STORE: ${{ vars.SHOPIFY_STORE }}
+        # --nodelete keeps remote-only files; settings_data.json holds Customizer edits made in the admin.
+        run: |
+          shopify theme push \
+            --path theme \
+            --theme "${{ vars.SHOPIFY_THEME_ID }}" \
+            --allow-live \
+            --nodelete \
+            --ignore config/settings_data.json \
+            --json
