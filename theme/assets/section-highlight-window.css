@@ -32,8 +32,8 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: clamp(24px, 4.15vw, 60px);
-  width: min(44.3%, 638px);
+  gap: clamp(16px, 1.67vw, 24px);
+  width: min(44.3vw, 638px);
   padding: clamp(48px, 13.9vw, 200px) clamp(24px, 4.9vw, 70px);
   background-color: var(--highlight-card-bg);
   color: var(--highlight-text-color);
@@ -52,6 +52,7 @@
 
 .highlight__product-image {
   width: min(100%, var(--highlight-product-width));
+  margin-block-end: clamp(8px, 2.5vw, 36px);
 }
 
 .highlight__product-image img,
