@@ -1,3 +1,5 @@
+{%- capture image_sizes -%}(min-width: 750px) {{ block.settings.width }}px, 60vw{%- endcapture -%}
+
 <div
   class="highlight__product-image"
   style="--highlight-product-width: {{ block.settings.width }}px;"
@@ -6,10 +8,10 @@
   {%- if block.settings.image != blank -%}
     {{
       block.settings.image
-      | image_url: width: 900
+      | image_url: width: 800
       | image_tag:
-        widths: '300, 450, 600, 900',
-        sizes: '(min-width: 750px) 300px, 60vw',
+        widths: '200, 400, 600, 800',
+        sizes: image_sizes,
         loading: 'lazy'
     }}
   {%- else -%}
@@ -36,7 +38,7 @@
       "max": 400,
       "step": 10,
       "unit": "px",
-      "default": 260
+      "default": 350
     }
   ],
   "presets": [{ "name": "Product image" }]
