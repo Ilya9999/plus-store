@@ -44,19 +44,21 @@ class HighlightAtc extends HTMLElement {
         body: formData,
       });
       const data = await response.json();
-      const cart = await this.fetchCart();
 
-      if (!response.ok) {
-        // 422: sold out, not enough stock or the variant is unavailable; description explains which.
-        this.setStatus(data.description || data.message || this.dataset.errorMessage);
-        deferred.resolve({ cart: CartLinesUpdateEvent.createCartFromAjaxResponse(cart), detail: { didError: true } });
+      // 422: sold out, not enough stock or the variant is unavailable; description explains which.
+      this.setStatus(response.ok ? this.dataset.addedMessage : data.description || data.message || this.dataset.errorMessage);
+
+      // A 422 can still add part of the quantity, so the cart is re-read either way.
+      // If only this read fails, the add result above stands and the cart UI keeps its old state.
+      const cart = await this.fetchCart().catch(() => null);
+      if (!cart) {
+        deferred.reject(new Error('Cart refresh failed'));
         return;
       }
 
-      this.setStatus(this.dataset.addedMessage);
       deferred.resolve({
         cart: CartLinesUpdateEvent.createCartFromAjaxResponse(cart),
-        detail: { didError: false, itemCount: 1, sections: data.sections },
+        detail: { didError: !response.ok, sections: response.ok ? data.sections : undefined },
       });
     } catch (error) {
       console.error('[highlight-atc]', error);
@@ -73,6 +75,7 @@ class HighlightAtc extends HTMLElement {
 
   async fetchCart() {
     const response = await fetch(`${this.dataset.cartUrl}.js`, { headers: { Accept: 'application/json' } });
+    if (!response.ok) throw new Error(`Cart request failed: ${response.status}`);
     return response.json();
   }
 
