@@ -283,8 +283,7 @@
         "product_image": {
           "type": "_highlight-product-image",
           "settings": {
-            "width": 350,
-            "image": "shopify://shop_images/Shoe.png"
+            "width": 350
           }
         },
         "heading": {
@@ -303,8 +302,7 @@
           "settings": {
             "label": "Add to cart",
             "action": "add_to_cart",
-            "url": "shopify://collections/all",
-            "product": "the-collection-snowboard-liquid"
+            "url": "shopify://collections/all"
           }
         }
       },
@@ -318,7 +316,8 @@
         "card_position": "left",
         "mobile_order": "image-first",
         "content_alignment": "center",
-        "image": "shopify://shop_images/NEW_HOMEPAGE_DESKTOP.png"
+        "image": "shopify://shop_images/NEW_HOMEPAGE_DESKTOP.png",
+        "product": "the-collection-snowboard-liquid"
       }
     }
   },

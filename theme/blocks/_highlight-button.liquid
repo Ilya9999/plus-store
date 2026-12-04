@@ -1,14 +1,10 @@
 {%- liquid
   assign label = block.settings.label
-  assign product = block.settings.product
+  assign product = section.settings.product
 -%}
 
 {%- if block.settings.action == 'add_to_cart' -%}
-  {%- if product == blank -%}
-    {%- if request.design_mode -%}
-      <p class="highlight__notice" {{ block.shopify_attributes }}>Select a product for this button.</p>
-    {%- endif -%}
-  {%- else -%}
+  {%- if product != blank -%}
     {%- assign variant = product.selected_or_first_available_variant -%}
     <script src="{{ 'section-highlight-window.js' | asset_url }}" type="module"></script>
     <highlight-atc
@@ -59,19 +55,14 @@
         { "value": "link", "label": "Open a link" },
         { "value": "add_to_cart", "label": "Add product to cart" }
       ],
-      "default": "link"
+      "default": "link",
+      "info": "Add to cart uses the featured product from the section settings and is hidden without it."
     },
     {
       "type": "url",
       "id": "url",
       "label": "Link",
       "visible_if": "{{ block.settings.action == 'link' }}"
-    },
-    {
-      "type": "product",
-      "id": "product",
-      "label": "Product",
-      "info": "Used when the action is \"Add product to cart\". The first available variant is added."
     },
     {
       "type": "text",

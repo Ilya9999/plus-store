@@ -55,8 +55,7 @@
   margin-block-end: clamp(8px, 2.5vw, 36px);
 }
 
-.highlight__product-image img,
-.highlight__placeholder {
+.highlight__product-image img {
   display: block;
   width: 100%;
   height: auto;
@@ -146,12 +145,6 @@
 
 .highlight__status:empty {
   display: none;
-}
-
-.highlight__notice {
-  margin: 0;
-  font-size: 14px;
-  font-style: italic;
 }
 
 @media screen and (max-width: 749px) {

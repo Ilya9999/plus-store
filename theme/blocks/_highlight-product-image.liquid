@@ -1,23 +1,20 @@
 {%- capture image_sizes -%}(min-width: 750px) {{ block.settings.width }}px, 60vw{%- endcapture -%}
 
-<div
-  class="highlight__product-image"
-  style="--highlight-product-width: {{ block.settings.width }}px;"
-  {{ block.shopify_attributes }}
->
-  {%- if block.settings.image != blank -%}
+{%- assign image = section.settings.product.featured_image -%}
+
+{%- if image != blank -%}
+  <div
+    class="highlight__product-image"
+    style="--highlight-product-width: {{ block.settings.width }}px;"
+    {{ block.shopify_attributes }}
+  >
     {{
-      block.settings.image
+      image
       | image_url: width: 800
-      | image_tag:
-        widths: '200, 400, 600, 800',
-        sizes: image_sizes,
-        loading: 'lazy'
+      | image_tag: widths: '200, 400, 600, 800', sizes: image_sizes, loading: 'lazy'
     }}
-  {%- else -%}
-    {{ 'product-1' | placeholder_svg_tag: 'highlight__placeholder' }}
-  {%- endif -%}
-</div>
+  </div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -25,10 +22,8 @@
   "tag": null,
   "settings": [
     {
-      "type": "image_picker",
-      "id": "image",
-      "label": "Image",
-      "info": "A cut-out image on a transparent background works best."
+      "type": "paragraph",
+      "content": "Shows the featured image of the product selected in the section settings. A cut-out image on a transparent background works best."
     },
     {
       "type": "range",
