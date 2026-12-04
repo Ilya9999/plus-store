@@ -43,7 +43,7 @@
 
 <section
   id="HighlightWindow-{{ section.id }}"
-  class="highlight highlight--card-{{ section.settings.card_position }} highlight--mobile-{{ section.settings.mobile_order }} highlight--align-{{ section.settings.content_alignment }}"
+  class="highlight highlight--card-{{ section.settings.card_position }} highlight--mobile-{{ section.settings.mobile_order }} highlight--align-{{ section.settings.content_alignment }}{% if section.settings.mirror_image %} highlight--mirrored{% endif %}"
 >
   <div class="highlight__media">
     {%- if section.settings.image != blank -%}
@@ -83,6 +83,13 @@
       "type": "image_picker",
       "id": "image",
       "label": "Background image"
+    },
+    {
+      "type": "checkbox",
+      "id": "mirror_image",
+      "label": "Mirror image",
+      "info": "Flips the background image horizontally, for example to keep its subject visible next to the card. Text in the image is flipped too.",
+      "default": false
     },
     {
       "type": "product",
