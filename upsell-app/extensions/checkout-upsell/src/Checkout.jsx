@@ -13,9 +13,7 @@ const COLLECTION_QUERY = `query UpsellCollection($handle: String!, $first: Int!)
         id
         title
         featuredImage { url altText }
-        variants(first: 10) {
-          nodes { id availableForSale price { amount currencyCode } }
-        }
+        selectedOrFirstAvailableVariant { id availableForSale price { amount currencyCode } }
       }
     }
   }

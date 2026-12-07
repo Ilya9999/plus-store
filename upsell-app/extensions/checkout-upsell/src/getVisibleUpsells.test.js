@@ -48,19 +48,23 @@ test('respects a custom limit', () => {
   assert.deepEqual(ids(getVisibleUpsells(collection, [], 3)), ['1', '2', '3']);
 });
 
-test('normalizeProduct picks the first available variant', () => {
-  const node = {
-    id: 'gid://shopify/Product/1',
-    title: 'Tee',
-    featuredImage: null,
-    variants: {
-      nodes: [
-        {id: 'v1', availableForSale: false, price: {amount: '1.0', currencyCode: 'USD'}},
-        {id: 'v2', availableForSale: true, price: {amount: '2.0', currencyCode: 'USD'}},
-      ],
-    },
-  };
-  assert.equal(normalizeProduct(node).variant.id, 'v2');
-  node.variants.nodes[1].availableForSale = false;
-  assert.equal(normalizeProduct(node).variant, null);
+const node = (variant) => ({
+  id: 'gid://shopify/Product/1',
+  title: 'Tee',
+  featuredImage: null,
+  selectedOrFirstAvailableVariant: variant,
+});
+
+test('normalizeProduct keeps an available variant', () => {
+  const variant = {id: 'v1', availableForSale: true, price: {amount: '2.0', currencyCode: 'USD'}};
+  assert.deepEqual(normalizeProduct(node(variant)).variant, {id: 'v1', price: variant.price});
+});
+
+test('normalizeProduct treats a sold out fallback variant as no variant', () => {
+  const variant = {id: 'v1', availableForSale: false, price: {amount: '2.0', currencyCode: 'USD'}};
+  assert.equal(normalizeProduct(node(variant)).variant, null);
+});
+
+test('normalizeProduct handles a product without variants', () => {
+  assert.equal(normalizeProduct(node(null)).variant, null);
 });

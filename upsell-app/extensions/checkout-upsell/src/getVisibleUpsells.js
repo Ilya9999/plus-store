@@ -6,10 +6,12 @@
 /**
  * Maps a Storefront API product node to the shape the UI needs.
  * `variant` is the first variant available for sale, or null when sold out.
+ * When nothing is available, Storefront still returns the first variant, so availability is checked here.
  * @returns {UpsellProduct}
  */
 export function normalizeProduct(node) {
-  const variant = node.variants.nodes.find((v) => v.availableForSale) ?? null;
+  let variant = node.selectedOrFirstAvailableVariant;
+  if (!variant?.availableForSale) variant = null;
   return {
     id: node.id,
     title: node.title,
